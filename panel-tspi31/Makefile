@@ -1,0 +1,2 @@
+obj-$(CONFIG_XIAOHUI_PWM_GP7101) += pwm-gp7101.o
+obj-$(CONFIG_XIAOHUI_PANEL_TSPI31) += panel-tspi31.o

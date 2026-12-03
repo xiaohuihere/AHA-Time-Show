@@ -1,0 +1,7 @@
+config XIAOHUI_EC11_IRQ
+	tristate "Xiaohui EC11 IRQ driver"
+	depends on INPUT && GPIOLIB
+	depends on m
+	help
+	  Build the EC11 rotary encoder interrupt driver as ec11_irq.ko.
+	  Load it manually with insmod.

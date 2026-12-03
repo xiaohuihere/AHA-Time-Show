@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+
+#include "../../../arch/arm64/boot/dts/rockchip/tspi-rk3566-csi-v10.dtsi"
+
+#ifdef TSPI31_PANEL
+#include "tspi-panel31.dtsi"
+#endif
+
+#ifdef TSPI_EC11_IRQ
+#include "tspi-ec11-irq.dtsi"
+#endif

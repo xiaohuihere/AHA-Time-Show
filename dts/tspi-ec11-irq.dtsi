@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+
+#include "../../../arch/arm64/boot/dts/rockchip/tspi-rk3566-ec11-stage1.dtsi"
+
+/* Reserve the A/B pins for ec11_irq.ko. gpio-keys handles the button. */
+&ec11_rotary {
+	status = "disabled";
+};
+
+/ {
+	ec11_irq: ec11-irq {
+		compatible = "tspi,ec11-irq";
+		pinctrl-names = "default";
+		pinctrl-0 = <&ec11_ab_pins>;
+		a-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_LOW>;
+		b-gpios = <&gpio3 RK_PA2 GPIO_ACTIVE_LOW>;
+		/* 可选：逻辑分析仪测延迟用的输出脚，同样要换成空闲 GPIO 并在 pinctrl 里声明 */
+		/* debug-gpios = <&gpio3 RK_PA3 GPIO_ACTIVE_HIGH>; */
+		ec11,steps-per-detent = <4>;	/* 对应阶段 1 的 steps-per-period=1；=2 时写 2 */
+		status = "okay";
+	};
+};
+
+&ec11_ab_pins {
+	rockchip,pins = <3 RK_PA1 RK_FUNC_GPIO &pcfg_pull_up>,
+			<3 RK_PA2 RK_FUNC_GPIO &pcfg_pull_up>;
+};
+
+&ec11_sw_pin {
+	rockchip,pins = <3 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>;
+};
+
+&{/ec11-keys/button-enter} {
+	gpios = <&gpio3 RK_PA3 GPIO_ACTIVE_LOW>;
+};

@@ -1,0 +1,14 @@
+config XIAOHUI_PWM_GP7101
+	bool "GP7101 PWM output for the TaishanPi 3.1-inch display"
+	depends on OF && I2C=y && PWM
+	help
+	  Build in the PWM provider used by the C42388916 adapter's
+	  pwm-backlight node.
+
+config XIAOHUI_PANEL_TSPI31
+	bool "TaishanPi C42388916 3.1-inch DSI panel"
+	depends on OF && DRM=y && DRM_PANEL && DRM_MIPI_DSI
+	depends on BACKLIGHT_CLASS_DEVICE=y && GPIOLIB && REGULATOR
+	help
+	  Build in the DRM panel driver for the C42388916 480x800
+	  two-lane MIPI DSI display on TaishanPi.

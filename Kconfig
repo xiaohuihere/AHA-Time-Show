@@ -1,0 +1,2 @@
+source "drivers/xiaohui_demo/panel-tspi31/Kconfig"
+source "drivers/xiaohui_demo/rotary-ec11/Kconfig"
